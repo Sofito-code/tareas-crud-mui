@@ -14,6 +14,10 @@ import EditTask from "./pages/tasks/Edit";
 export default function App() {
     // El estado vive aquí, en el componente que no se desmonta al navegar.
     const tasks = useCrud("/data/tasks.json");
+
+    const onCompleted = (id, completed) => {
+        tasks.update(id, { completed });
+    };
     return (
         <Routes>
             <Route element={<Layout />}>
@@ -29,6 +33,7 @@ export default function App() {
                                 loading={tasks.loading}
                                 error={tasks.error}
                                 onDelete={tasks.remove}
+                                onCompleted={onCompleted}
                             />
                         }
                     />

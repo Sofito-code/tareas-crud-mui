@@ -18,7 +18,7 @@ import TableHead from '@mui/material/TableHead'
 import TableRow from '@mui/material/TableRow'
 import Typography from '@mui/material/Typography'
 
-export default function TasksList({ items, loading, error, onDelete }) {
+export default function TasksList({ items, loading, error, onDelete, onCompleted }) {
   // La tarea que espera confirmación en el diálogo (null significa cerrado).
   const [taskToDelete, setTaskToDelete] = useState(null)
 
@@ -46,7 +46,11 @@ export default function TasksList({ items, loading, error, onDelete }) {
               <TableRow>
                 <TableCell>Task</TableCell>
                 <TableCell>Description</TableCell>
-                <TableCell align="right">Actions</TableCell>
+                <TableCell>Category</TableCell>
+                <TableCell align="center" sx={{ minWidth: 200}}>
+                  Completed
+                </TableCell>
+                <TableCell align="center">Actions</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -54,7 +58,13 @@ export default function TasksList({ items, loading, error, onDelete }) {
                 <TableRow key={task.id}>
                   <TableCell>{task.title}</TableCell>
                   <TableCell>{task.description}</TableCell>
-                  <TableCell align="right">
+                  <TableCell>{task.category}</TableCell>
+                  <TableCell align="center">
+                    <Button color={task.completed ? "error" : "primary"} onClick={() => onCompleted(task.id, !task.completed)}>
+                      {task.completed ? "Mark as Incomplete" : "Mark as Complete"}
+                    </Button>
+                  </TableCell>
+                  <TableCell align="center">
                     <Button
                       size="small"
                       component={RouterLink}
