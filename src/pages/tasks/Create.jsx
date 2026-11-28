@@ -27,13 +27,14 @@ export default function CreateTask({ onCreate }) {
       setCategoryError(true)
       return
     }
-
-    onCreate({
+    const data = {
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
       completed: false
-    })
+    }
+    
+    onCreate(data)
     // navigate() se usa porque la navegación es consecuencia de una acción, no de un clic en un enlace.
     navigate('/tasks')
   }
