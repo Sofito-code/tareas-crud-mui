@@ -60,7 +60,7 @@ export default function TasksList({ items, loading, error, onDelete, onCompleted
                   <TableCell>{task.description}</TableCell>
                   <TableCell>{task.category}</TableCell>
                   <TableCell align="center">
-                    <Button color={task.completed ? "error" : "primary"} onClick={() => onCompleted(task.id, !task.completed)}>
+                    <Button color={task.completed ? "error" : "primary"} onClick={() => onCompleted(task._id, !task.completed)}>
                       {task.completed ? "Mark as Incomplete" : "Mark as Complete"}
                     </Button>
                   </TableCell>
@@ -68,7 +68,7 @@ export default function TasksList({ items, loading, error, onDelete, onCompleted
                     <Button
                       size="small"
                       component={RouterLink}
-                      to={`/tasks/edit/${task.id}`}
+                      to={`/tasks/edit/${task._id}`}
                     >
                       Edit
                     </Button>
@@ -97,7 +97,7 @@ export default function TasksList({ items, loading, error, onDelete, onCompleted
             color="error"
             variant="contained"
             onClick={() => {
-              onDelete(taskToDelete.id)
+              onDelete(taskToDelete._id)
               setTaskToDelete(null)
             }}
           >

@@ -13,7 +13,7 @@ import EditTask from "./pages/tasks/Edit";
 
 export default function App() {
     // El estado vive aquí, en el componente que no se desmonta al navegar.
-    const tasks = useCrud("/data/tasks.json");
+    const tasks = useCrud(import.meta.env.VITE_API_URL);
 
     const onCompleted = (id, completed) => {
         tasks.update(id, { completed });

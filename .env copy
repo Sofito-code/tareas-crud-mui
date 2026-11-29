@@ -1,0 +1,2 @@
+# This file is used to define environment variables for your project. You can add any variables you need here, and they will be accessible in your application code.
+VITE_API_URL=http://localhost:3000/tasks

@@ -14,7 +14,7 @@ export default function EditTask({ items, loading, onUpdate }) {
   const navigate = useNavigate()
 
   // La comparación es numérica, por eso se convierte el parámetro de ruta.
-  const task = items.find((item) => item.id === Number(id))
+  const task = items.find((item) => item._id === id)
 
   const [title, setTitle] = useState(task ? task.title : '')
   const [description, setDescription] = useState(task ? task.description : '')
@@ -51,7 +51,7 @@ export default function EditTask({ items, loading, onUpdate }) {
       return
     }
 
-    onUpdate(Number(id), {
+    onUpdate(id, {
       title: title.trim(),
       description: description.trim(),
       category: category.trim(),
